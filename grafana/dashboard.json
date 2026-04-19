@@ -1,0 +1,98 @@
+{
+  "__inputs": [],
+  "__requires": [
+    {"type": "grafana", "id": "grafana", "name": "Grafana", "version": "10.0.0"},
+    {"type": "datasource", "id": "prometheus", "name": "Prometheus", "version": "1.0.0"}
+  ],
+  "annotations": {"list": []},
+  "description": "Multimodal RAG Pipeline Observability",
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "gridPos": {"h": 4, "w": 4, "x": 0, "y": 0},
+      "id": 1,
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "orientation": "auto", "textMode": "auto", "colorMode": "value", "graphMode": "area"},
+      "title": "Total Queries",
+      "type": "stat",
+      "targets": [{"expr": "sum(rag_query_total)", "legendFormat": "Queries", "datasource": {"type": "prometheus"}}]
+    },
+    {
+      "gridPos": {"h": 4, "w": 4, "x": 4, "y": 0},
+      "id": 2,
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "orientation": "auto", "textMode": "auto", "colorMode": "value", "graphMode": "area"},
+      "title": "Guardrail Blocks",
+      "type": "stat",
+      "targets": [{"expr": "sum(rag_guardrail_blocked_total)", "legendFormat": "Blocked", "datasource": {"type": "prometheus"}}]
+    },
+    {
+      "gridPos": {"h": 4, "w": 4, "x": 8, "y": 0},
+      "id": 3,
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "orientation": "auto", "textMode": "auto", "colorMode": "value", "graphMode": "none"},
+      "title": "Graph Entities",
+      "type": "stat",
+      "targets": [{"expr": "rag_graph_entities_total", "legendFormat": "Entities", "datasource": {"type": "prometheus"}}]
+    },
+    {
+      "gridPos": {"h": 4, "w": 4, "x": 12, "y": 0},
+      "id": 4,
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "orientation": "auto", "textMode": "auto", "colorMode": "value", "graphMode": "none"},
+      "title": "Indexed Chunks",
+      "type": "stat",
+      "targets": [{"expr": "rag_index_chunks_total", "legendFormat": "Chunks", "datasource": {"type": "prometheus"}}]
+    },
+    {
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 4},
+      "id": 5,
+      "title": "Query Latency Percentiles (seconds)",
+      "type": "timeseries",
+      "targets": [
+        {"expr": "histogram_quantile(0.50, rate(rag_query_latency_seconds_bucket[5m]))", "legendFormat": "p50", "datasource": {"type": "prometheus"}},
+        {"expr": "histogram_quantile(0.95, rate(rag_query_latency_seconds_bucket[5m]))", "legendFormat": "p95", "datasource": {"type": "prometheus"}},
+        {"expr": "histogram_quantile(0.99, rate(rag_query_latency_seconds_bucket[5m]))", "legendFormat": "p99", "datasource": {"type": "prometheus"}}
+      ],
+      "fieldConfig": {"defaults": {"unit": "s"}}
+    },
+    {
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 4},
+      "id": 6,
+      "title": "Queries by Retrieval Mode",
+      "type": "timeseries",
+      "targets": [
+        {"expr": "rate(rag_query_total[5m])", "legendFormat": "{{retrieval_mode}}", "datasource": {"type": "prometheus"}}
+      ]
+    },
+    {
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 12},
+      "id": 7,
+      "title": "Retrieved Chunks & Images per Query",
+      "type": "timeseries",
+      "targets": [
+        {"expr": "rate(rag_retrieved_chunks_total[5m])", "legendFormat": "Chunks/s", "datasource": {"type": "prometheus"}},
+        {"expr": "rate(rag_retrieved_images_total[5m])", "legendFormat": "Images/s", "datasource": {"type": "prometheus"}}
+      ]
+    },
+    {
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 12},
+      "id": 8,
+      "title": "Guardrail Blocks by Direction",
+      "type": "timeseries",
+      "targets": [
+        {"expr": "rate(rag_guardrail_blocked_total[5m])", "legendFormat": "{{direction}}", "datasource": {"type": "prometheus"}}
+      ]
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 38,
+  "tags": ["rag", "multimodal", "llm"],
+  "templating": {"list": []},
+  "time": {"from": "now-30m", "to": "now"},
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Multimodal RAG Observability",
+  "uid": "multimodal-rag-v1",
+  "version": 1
+}

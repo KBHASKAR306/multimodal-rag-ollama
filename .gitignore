@@ -1,0 +1,19 @@
+# Virtual environment
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# RAG index (large binary files, rebuilt locally)
+rag_index/
+
+# Environment secrets
+.env
+
+# PDF (large, add manually if desired)
+*.pdf
+
+# Jupyter / OS
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
